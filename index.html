@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M1_004_Retrouver le coefficient multiplicateur par calcul</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Bleu nuit */
+            color: #F3EFEA; /* Crème */
+        }
+        .infographic-card {
+            background-color: #1E293B; /* Bleu foncé */
+            border: 1px solid #334155;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: #334155;
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .rule-box {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-orange { border-color: #f97316; }
+        .text-orange { color: #f97316; }
+        .border-cyan { border-color: #06b6d4; }
+        .text-cyan { color: #06b6d4; }
+        .formula {
+            font-family: monospace;
+            background-color: #334155;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            color: #E2E8F0;
+        }
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: #334155;
+            color: #cbd5e1;
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: #1E293B;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .feedback-correct { color: #22c55e; }
+        .feedback-incorrect { color: #ef4444; }
+        .action-button {
+            background-color: #f97316;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .action-button:hover {
+            background-color: #fb923c;
+        }
+        .sim-input {
+             width: 100%;
+             background-color: #334155;
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.5rem;
+             text-align: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Retrouver le Coefficient Multiplicateur</h1>
+            <p class="text-lg text-slate-400 mt-2">L'outil clé des évolutions en pourcentage</p>
+        </header>
+
+        <div class="space-y-6">
+
+             <!-- Section 0: Introduction -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">💡</div>
+                        <h2 class="text-xl font-semibold text-slate-300">Synthèse et Objectifs</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <p class="text-slate-300 pt-4">Le coefficient multiplicateur est un concept fondamental pour traduire rapidement une augmentation ou une diminution en pourcentage. Cette infographie interactive vous donne les clés pour le calculer et l'interpréter, que vous ayez le taux d'évolution ou les valeurs avant et après. Entraînez-vous avec les simulateurs pour que ce calcul devienne un réflexe !</p>
+                </div>
+            </div>
+
+            <!-- Section 1: CM à partir d'un Taux -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">📊</div>
+                        <h2 class="text-xl font-semibold text-orange-400">À partir d'un Taux d'Évolution</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #f97316;" onclick="showPanel(event, 'cm-taux-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'cm-taux-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'cm-taux-quiz')">Quiz</button>
+                    </div>
+
+                    <div id="cm-taux-rules" class="tab-panel active">
+                        <p class="text-slate-300">Le coefficient multiplicateur (CM) simplifie le calcul d'une variation en un seul produit.</p>
+                        <div class="rule-box border-orange">
+                            <h3 class="rule-title text-orange-300">Formules à connaître</h3>
+                            <p class="text-slate-300">Pour une <span class="font-semibold">augmentation</span> de <span class="formula">t%</span>, le CM est : <span class="formula">1 + (t / 100)</span>.</p>
+                             <p class="text-slate-300 mt-2">Pour une <span class="font-semibold">diminution</span> de <span class="formula">t%</span>, le CM est : <span class="formula">1 - (t / 100)</span>.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="cm-taux-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Convertisseur Taux ↔ CM</h3>
+                        <div class="rule-box border-orange">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label>Taux d'évolution (%)</label><input type="number" id="taux-input" class="sim-input" value="15" oninput="convertTauxToCm()"></div>
+                                <div><label>Coefficient Multiplicateur</label><input type="number" id="cm-input-1" class="sim-input" value="1.15" oninput="convertCmToTaux()"></div>
+                            </div>
+                             <p id="taux-feedback" class="mt-4 text-center"></p>
+                        </div>
+                    </div>
+
+                    <div id="cm-taux-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Quel est le CM pour une augmentation de 25% ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-cm-taux" value="a"> 1.25</label>
+                                <label><input type="radio" name="q1-cm-taux" value="b"> 0.25</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Quel est le CM pour une diminution de 30% ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-cm-taux" value="a"> 1.3</label>
+                                <label><input type="radio" name="q2-cm-taux" value="b"> 0.7</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Un CM de 0.88 correspond à une diminution de...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-cm-taux" value="a"> 88%</label>
+                                <label><input type="radio" name="q3-cm-taux" value="b"> 12%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. Un CM de 1.05 correspond à une augmentation de...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-cm-taux" value="a"> 5%</label>
+                                <label><input type="radio" name="q4-cm-taux" value="b"> 105%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>5. Le CM pour une diminution est toujours...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-cm-taux" value="a"> Supérieur à 1</label>
+                                <label><input type="radio" name="q5-cm-taux" value="b"> Inférieur à 1</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-cm-taux', 'answer': 'a'},{'name': 'q2-cm-taux', 'answer': 'b'},{'name': 'q3-cm-taux', 'answer': 'b'},{'name': 'q4-cm-taux', 'answer': 'a'},{'name': 'q5-cm-taux', 'answer': 'b'}])">Vérifier mes réponses</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: CM à partir des Valeurs -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                         <div class="text-3xl">🔄</div>
+                        <h2 class="text-xl font-semibold text-cyan-400">À partir des Valeurs Initiale et Finale</h2>
+                    </div>
+                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #06b6d4;" onclick="showPanel(event, 'cm-val-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'cm-val-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'cm-val-quiz')">Quiz</button>
+                    </div>
+                    
+                    <div id="cm-val-rules" class="tab-panel active">
+                         <p class="text-slate-300">Si vous connaissez la valeur avant et après une évolution, vous pouvez retrouver le coefficient multiplicateur qui a été appliqué.</p>
+                        <div class="rule-box border-cyan">
+                            <h3 class="rule-title text-cyan-300">La formule clé</h3>
+                            <p class="text-slate-300">On a la relation : <span class="formula">Valeur Finale = Valeur Initiale * CM</span>.</p>
+                            <p class="text-slate-300 mt-2">Donc, pour trouver le CM, on calcule : <span class="formula">CM = Valeur Finale / Valeur Initiale</span>.</p>
+                        </div>
+                    </div>
+                    <div id="cm-val-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Calculateur de CM</h3>
+                        <div class="rule-box border-cyan">
+                           <div class="grid grid-cols-2 gap-4">
+                                <div><label>Valeur initiale (Vi)</label><input type="number" id="vi-input" class="sim-input" value="120"></div>
+                                <div><label>Valeur finale (Vf)</label><input type="number" id="vf-input" class="sim-input" value="144"></div>
+                            </div>
+                           <button class="action-button mt-4" onclick="calculateCmFromValues()">Calculer le CM</button>
+                           <p class="mt-4 text-lg font-bold">Résultat : <span id="cm-val-result" class="text-cyan-400"></span></p>
+                        </div>
+                    </div>
+                    <div id="cm-val-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Un prix passe de 80€ à 96€. Quel est le CM ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-cm-val" value="a"> 1.2</label>
+                                <label><input type="radio" name="q1-cm-val" value="b"> 0.83</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Un article passe de 150€ à 120€. Quel est le CM ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-cm-val" value="a"> 1.25</label>
+                                <label><input type="radio" name="q2-cm-val" value="b"> 0.8</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Vi = 500, Vf = 450. Quel est le CM ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-cm-val" value="a"> 0.9</label>
+                                <label><input type="radio" name="q3-cm-val" value="b"> 1.1</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. Vi = 2.50, Vf = 2.60. Quel est le CM ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-cm-val" value="a"> 1.04</label>
+                                <label><input type="radio" name="q4-cm-val" value="b"> 0.96</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>5. Si Vi = Vf, que vaut le CM ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-cm-val" value="a"> 0</label>
+                                <label><input type="radio" name="q5-cm-val" value="b"> 1</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-cm-val', 'answer': 'a'},{'name': 'q2-cm-val', 'answer': 'b'},{'name': 'q3-cm-val', 'answer': 'a'},{'name': 'q4-cm-val', 'answer': 'a'},{'name': 'q5-cm-val', 'answer': 'b'}])">Vérifier mes réponses</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                item.style.maxHeight = null;
+                item.classList.remove('open');
+                item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            });
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = '#334155';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'cm-taux': '#f97316', 'cm-val': '#06b6d4'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function convertTauxToCm() {
+            const taux = parseFloat(document.getElementById('taux-input').value);
+            const cmInput = document.getElementById('cm-input-1');
+            const feedback = document.getElementById('taux-feedback');
+            if (isNaN(taux)) {
+                cmInput.value = '';
+                feedback.textContent = '';
+                return;
+            }
+            const cm = 1 + taux / 100;
+            cmInput.value = cm.toFixed(2);
+            feedback.textContent = taux >= 0 ? `C'est une augmentation.` : `C'est une diminution.`;
+        }
+
+        function convertCmToTaux() {
+            const cm = parseFloat(document.getElementById('cm-input-1').value);
+            const tauxInput = document.getElementById('taux-input');
+            const feedback = document.getElementById('taux-feedback');
+            if (isNaN(cm)) {
+                tauxInput.value = '';
+                 feedback.textContent = '';
+                return;
+            }
+            const taux = (cm - 1) * 100;
+            tauxInput.value = taux.toFixed(2).replace('.00', '');
+            feedback.textContent = taux >= 0 ? `C'est une augmentation.` : `C'est une diminution.`;
+        }
+
+
+        function calculateCmFromValues() {
+            const vi = parseFloat(document.getElementById('vi-input').value);
+            const vf = parseFloat(document.getElementById('vf-input').value);
+            const resultSpan = document.getElementById('cm-val-result');
+            
+            if(isNaN(vi) || isNaN(vf) || vi === 0) {
+                resultSpan.textContent = "Erreur";
+                return;
+            }
+
+            const cm = vf / vi;
+            const evolution = ((vf - vi) / vi) * 100;
+            const prefix = evolution >= 0 ? '+' : '';
+            resultSpan.innerHTML = `CM = <strong>${cm.toFixed(3)}</strong><br><small>(Soit une évolution de ${prefix}${evolution.toFixed(2).replace('.00', '')}%)</small>`;
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Essayez encore !';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
